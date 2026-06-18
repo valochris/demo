@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Proposal Generator</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="brand">
+      <span class="brand-mark">💧</span>
+      <span>Proposal Generator</span>
+    </div>
+    <div class="header-actions">
+      <button id="loadSample" class="btn btn-ghost" type="button">Load sample</button>
+      <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+      <button id="printBtn" class="btn btn-primary" type="button">Print / Save as PDF</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ============ FORM ============ -->
+    <section class="form-pane no-print" aria-label="Proposal inputs">
+      <form id="proposalForm" autocomplete="off">
+
+        <fieldset>
+          <legend>Your Business</legend>
+          <div class="grid-2">
+            <label>Business name
+              <input type="text" name="bizName" value="Lone Star Pressure Washing" />
+            </label>
+            <label>Tagline / slogan
+              <input type="text" name="bizTagline" value="Texas-tough exterior cleaning" />
+            </label>
+            <label>Phone
+              <input type="text" name="bizPhone" value="(214) 555-0199" />
+            </label>
+            <label>Email
+              <input type="email" name="bizEmail" value="hello@lonestarwash.com" />
+            </label>
+            <label>Website
+              <input type="text" name="bizWeb" value="lonestarwash.com" />
+            </label>
+            <label>City / State
+              <input type="text" name="bizCity" value="Dallas, TX" />
+            </label>
+            <label class="span-2">Address
+              <input type="text" name="bizAddress" value="1234 Commerce St, Dallas, TX 75201" />
+            </label>
+            <label>License / Insurance #
+              <input type="text" name="bizLicense" value="TX-PW-204881 · Fully insured" />
+            </label>
+            <label>Accent color
+              <input type="color" name="accent" value="#0b6fb8" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Client Details</legend>
+          <div class="grid-2">
+            <label>Client name
+              <input type="text" name="clientName" placeholder="Jane Doe" />
+            </label>
+            <label>Company (optional)
+              <input type="text" name="clientCompany" placeholder="Acme Properties" />
+            </label>
+            <label>Phone
+              <input type="text" name="clientPhone" placeholder="(972) 555-0142" />
+            </label>
+            <label>Email
+              <input type="email" name="clientEmail" placeholder="jane@email.com" />
+            </label>
+            <label class="span-2">Service address
+              <input type="text" name="clientAddress" placeholder="5678 Oak Lawn Ave, Dallas, TX 75219" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Job Information</legend>
+          <div class="grid-2">
+            <label>Proposal #
+              <input type="text" name="proposalNo" />
+            </label>
+            <label>Date
+              <input type="date" name="proposalDate" />
+            </label>
+            <label>Valid until
+              <input type="date" name="validUntil" />
+            </label>
+            <label>Estimated start
+              <input type="text" name="startWindow" placeholder="Within 1–2 weeks of approval" />
+            </label>
+          </div>
+          <label class="block">Project description
+            <textarea name="projectDesc" rows="4" placeholder="Describe the scope of work, surfaces, square footage, access notes, etc."></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Services</legend>
+          <p class="hint">Check the services to include. Adjust quantity and price as needed.</p>
+          <div id="serviceList" class="service-list"></div>
+
+          <div class="custom-add">
+            <input type="text" id="customName" placeholder="Custom line item" />
+            <input type="number" id="customPrice" placeholder="Price" min="0" step="0.01" />
+            <button type="button" id="addCustom" class="btn btn-ghost">+ Add</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pricing &amp; Budget</legend>
+          <div class="grid-2">
+            <label>Client's stated budget (optional)
+              <input type="number" name="budget" min="0" step="0.01" placeholder="0.00" />
+            </label>
+            <label>Discount ($)
+              <input type="number" name="discount" min="0" step="0.01" value="0" />
+            </label>
+            <label>Tax rate (%)
+              <input type="number" name="taxRate" min="0" step="0.001" value="8.25" />
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" name="taxable" checked /> Apply sales tax
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Terms &amp; Notes</legend>
+          <label class="block">Payment terms
+            <textarea name="terms" rows="5"></textarea>
+          </label>
+          <label class="block">Closing note
+            <textarea name="notes" rows="2">Thank you for the opportunity to earn your business. We look forward to making your property shine!</textarea>
+          </label>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- ============ PREVIEW ============ -->
+    <section class="preview-pane" aria-label="Proposal preview">
+      <article id="proposal" class="proposal">
+        <!-- rendered by app.js -->
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
